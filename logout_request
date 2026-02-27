@@ -1,0 +1,22 @@
+public ActionResult Index(string ul = "")
+        {
+            Response.Cache.SetExpires(DateTime.UtcNow.AddMinutes(-1));
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            Session.Abandon();
+            LoginEntity lg = new LoginEntity() { ClassName = ul.Length > 10 ? ul : "" };
+            return View(lg);
+        }
+
+
+
+public ActionResult logout()
+        {
+            Response.Cache.SetExpires(DateTime.UtcNow.AddMinutes(-1));
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            Session.Clear();
+            Session.RemoveAll();
+            Session.Abandon();
+            return RedirectToAction("index", "home");
+        }
